@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://111.228.5.198:15342/pingpang?currentSchema=public&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: PingPangHikariCP
+      connection-test-query: SELECT 1
+      validation-timeout: 5000
+      leak-detection-threshold: 60000
+
+app:
+  schema:
+    init:
+      enabled: true
+
+logging:
+  level:
+    com.pingpang: debug
+    com.baomidou.mybatisplus: debug

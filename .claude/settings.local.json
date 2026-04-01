@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Skill(glm-plan-usage:usage-query-skill)",
+      "Bash(mvn spring-boot:run -Dspring-boot.run.profiles=dev)",
+      "Bash(mvn clean:*)",
+      "Bash(mvn compile:*)",
+      "Bash(sed -i '36s/.*/        wrapper.orderByDesc\\(Video::getPublishedAt\\);/' VideoServiceImpl.java)",
+      "Bash(sed -i '37s/.*/        wrapper.orderByDesc\\(Video::getId\\);/' VideoServiceImpl.java)",
+      "Bash(cd:*)",
+      "Bash(mkdir -p \"D:/develop/hxzh/project/pingpang-project/backend/src/main/java/com/pingpang/ai/dto\")",
+      "Bash(mkdir -p \"D:/develop/hxzh/project/pingpang-project/backend/src/main/java/com/pingpang/ai/service\")",
+      "Bash(mkdir -p \"D:/develop/hxzh/project/pingpang-project/backend/src/main/java/com/pingpang/ai/controller\")",
+      "Bash(npx tsc:*)",
+      "Bash(npx vite:*)",
+      "Bash(curl -s http://localhost:8080/api/v1/articles)",
+      "Bash(npm test:*)",
+      "Bash(npm run:*)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :8080)",
+      "Bash(taskkill:*)",
+      "Bash(psql -h 111.228.5.198 -p 15342 -U postgres -d pingpang -c \"SELECT 1\")"
+    ]
+  }
+}

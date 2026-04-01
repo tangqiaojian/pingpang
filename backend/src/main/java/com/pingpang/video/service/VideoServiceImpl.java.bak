@@ -1,0 +1,77 @@
+package com.pingpang.video.service;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.pingpang.video.dto.VideoDTO;
+import com.pingpang.video.entity.Video;
+import com.pingpang.video.entity.VideoCategory;
+import com.pingpang.video.mapper.VideoMapper;
+import com.pingpang.video.mapper.VideoCategoryMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+
+import java.util.concurrent.TimeUnit;
+
+@Service
+@RequiredArgsConstructor
+public class VideoServiceImpl implements VideoService {
+
+    private final VideoMapper videoMapper;
+    private final VideoCategoryMapper videoCategoryMapper;
+
+    @Override
+    public Page<VideoDTO> listVideos(int page, int pageSize, String category) {
+        LambdaQueryWrapper<Video> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(Video::getStatus, "published");
+
+        if (StringUtils.hasText(category)) {
+            VideoCategory cat = videoCategoryMapper.selectOne(
+                    new LambdaQueryWrapper<VideoCategory>().eq(VideoCategory::getName, category));
+            if (cat != null) {
+                wrapper.eq(Video::getCategoryId, cat.getId());
+            }
+        }
+
+        wrapper.orderByDesc(Video::getPublishedAt);
+        wrapper.orderByDesc(Video::getId());
+
+        Page<Video> videoPage = videoMapper.selectPage(new Page<>(page, pageSize), wrapper);
+
+        Page<VideoDTO> dtoPage = new Page<>(videoPage.getCurrent(), videoPage.getSize(), videoPage.getTotal());
+        dtoPage.setRecords(videoPage.getRecords().stream().map(this::toDTO).collect(java.util.stream.Collectors.toList()));
+        return dtoPage;
+    }
+
+    private VideoDTO toDTO(Video video) {
+        VideoDTO dto = new VideoDTO();
+        dto.setId(video.getId());
+        dto.setTitle(video.getTitle());
+        dto.setDescription(video.getDescription());
+        dto.setThumbnail(video.getThumbnail());
+        dto.setViewCount(video.getViewCount());
+        dto.setLikeCount(video.getLikeCount());
+        dto.setPublishedAt(video.getPublishedAt());
+        dto.setVideoUrl(video.getUrl720p() != null ? video.getUrl720p() : video.getUrl1080p());
+        dto.setDuration(formatDuration(video.getDuration()));
+
+        if (video.getCategoryId() != null) {
+            VideoCategory cat = videoCategoryMapper.selectById(video.getCategoryId());
+            if (cat != null) {
+                dto.setCategory(cat.getName());
+            }
+        }
+        return dto;
+    }
+
+    private String formatDuration(Integer totalSeconds) {
+        if (totalSeconds == null || totalSeconds <= 0) return "0:00";
+        long hours = TimeUnit.SECONDS.toHours(totalSeconds);
+        long minutes = TimeUnit.SECONDS.toMinutes(totalSeconds) % 60;
+        long seconds = totalSeconds % 60;
+        if (hours > 0) {
+            return String.format("%d:%02d:%02d", hours, minutes, seconds);
+        }
+        return String.format("%d:%02d", minutes, seconds);
+    }
+}

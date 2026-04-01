@@ -1,0 +1,80 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pingpang}?currentSchema=public&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&sslmode=require
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 50
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: PingPangHikariCP-Prod
+      connection-test-query: SELECT 1
+      validation-timeout: 5000
+      leak-detection-threshold: 60000
+      health-check-registry: default
+
+# 禁用SQL打印
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    # 生产环境禁用SQL日志
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# 禁用Swagger UI
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+# 生产环境日志配置
+logging:
+  level:
+    root: WARN
+    com.pingpang: WARN
+    org.springframework: WARN
+    org.springframework.security: WARN
+    com.baomidou.mybatisplus: WARN
+    org.apache.ibatis: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: ${LOG_PATH:/var/log/pingpang}/application.log
+    max-size: 100MB
+    max-history: 30
+    total-size-cap: 3GB
+
+# 生产环境安全配置
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:https://pingpang.example.com}
+  security:
+    # 生产环境启用更严格的安全设置
+    require-https: true
+    content-security-policy: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';"
+
+# JWT配置（生产环境应使用更强的密钥）
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: 7200000  # 2 hours
+  refresh-expiration: 604800000  # 7 days
+
+# 服务器配置
+server:
+  port: ${SERVER_PORT:8080}
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 20
+    max-connections: 10000
+    accept-count: 100

@@ -1,0 +1,210 @@
+{
+  "fileExists": true,
+  "tables": [
+    {
+      "name": "pp_user",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 8
+    },
+    {
+      "name": "pp_category",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 33
+    },
+    {
+      "name": "pp_tag",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 41
+    },
+    {
+      "name": "pp_article",
+      "columns": 0,
+      "foreignKeys": 2,
+      "line": 48
+    },
+    {
+      "name": "pp_article_tag",
+      "columns": 0,
+      "foreignKeys": 2,
+      "line": 73
+    },
+    {
+      "name": "pp_comment",
+      "columns": 0,
+      "foreignKeys": 4,
+      "line": 79
+    },
+    {
+      "name": "pp_article_like",
+      "columns": 0,
+      "foreignKeys": 2,
+      "line": 93
+    },
+    {
+      "name": "pp_tournament",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 108
+    },
+    {
+      "name": "pp_player",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 127
+    },
+    {
+      "name": "pp_match",
+      "columns": 0,
+      "foreignKeys": 3,
+      "line": 145
+    },
+    {
+      "name": "pp_match_score",
+      "columns": 0,
+      "foreignKeys": 1,
+      "line": 165
+    },
+    {
+      "name": "pp_video_category",
+      "columns": 0,
+      "foreignKeys": 0,
+      "line": 179
+    },
+    {
+      "name": "pp_video",
+      "columns": 0,
+      "foreignKeys": 3,
+      "line": 186
+    }
+  ],
+  "indexes": [
+    {
+      "name": "IF",
+      "line": 69
+    },
+    {
+      "name": "IF",
+      "line": 70
+    },
+    {
+      "name": "IF",
+      "line": 71
+    },
+    {
+      "name": "IF",
+      "line": 91
+    },
+    {
+      "name": "IF",
+      "line": 101
+    },
+    {
+      "name": "IF",
+      "line": 102
+    },
+    {
+      "name": "IF",
+      "line": 125
+    },
+    {
+      "name": "IF",
+      "line": 143
+    },
+    {
+      "name": "IF",
+      "line": 160
+    },
+    {
+      "name": "IF",
+      "line": 161
+    },
+    {
+      "name": "IF",
+      "line": 162
+    },
+    {
+      "name": "IF",
+      "line": 163
+    },
+    {
+      "name": "IF",
+      "line": 208
+    },
+    {
+      "name": "IF",
+      "line": 209
+    },
+    {
+      "name": "IF",
+      "line": 232
+    },
+    {
+      "name": "IF",
+      "line": 233
+    }
+  ],
+  "constraints": [],
+  "issues": [],
+  "warnings": [
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_user\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_category\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_article\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_comment\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_tournament\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_player\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_match\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_match_score\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_video_category\" 缺少 created_at 字段",
+      "severity": "LOW"
+    },
+    {
+      "type": "WARNING",
+      "message": "表 \"pp_video\" 缺少 created_at 字段",
+      "severity": "LOW"
+    }
+  ],
+  "stats": {
+    "totalTables": 13,
+    "totalIndexes": 16,
+    "totalInserts": 11,
+    "issues": 0,
+    "warnings": 10
+  }
+}
